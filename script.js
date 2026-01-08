@@ -4,26 +4,29 @@ const container = document.querySelector('.bot-imgs')
 
 btnLoader.addEventListener('click', async ()=>{
     container.innerHTML = 'Загрузка...'
-    try{
-    const res = await fetch(url)
-    const data = await res.json()
 
-    container.innerHTML = ''
+    try {
 
-    console.log(data)
+        const res = await fetch(url)
+        const data = await res.json()
 
-    data.message.forEach(el => {
-        const img = document.createElement('img')
+        console.log(data)
 
-        img.src = el
-        img.style.width = '100px'
-        img.style.heigth = '100px'
-        img.style.margin = '10px'
-        container.appendChild(img)
-    });
-    }catch{
-        console.log(new Error('Возникла ошибка!'))
-        container.innerHTML = 'Попробуйте позже'
+        container.innerHTML = ''
+        
+        data.message.forEach(el => {
+            const img = document.createElement('img')
+            img.src = el
+            img.style.width = '100px'
+            img.style.height = '100px'
+            img.style.margin = '10px'
+
+            container.appendChild(img)
+        });
+
+    } catch (error) {
+        console.log(new Error('ОБНАРУЖЕНА ОШИБКА!'))
+        container.innerHTML = 'Попробуйте позже...'
     }
 })
 
